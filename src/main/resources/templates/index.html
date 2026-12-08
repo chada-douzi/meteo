@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+
+    <meta name="description"
+          content="Plateforme de supervision environnementale et de gestion d'une station météo connectée.">
+
+    <title th:text="${stationName} + ' | Weather Observatory'">
+        Station Météo Centrale | Weather Observatory
+    </title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">
+    Aller au contenu principal
+</a>
+
+<div class="app-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" aria-label="Navigation principale">
+
+        <a class="brand" th:href="@{/}">
+
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                    <path d="M8 21.5h15a5 5 0 0 0 .2-10A8 8 0 0 0 8 10.5a5.7 5.7 0 0 0 0 11Z"/>
+                    <path d="M11 26h10M14 29h4"/>
+                </svg>
+            </span>
+
+            <span class="brand-text">
+                <strong>METEO<span> / </span>LAB</strong>
+                <small>WEATHER OBSERVATORY</small>
+            </span>
+
+        </a>
+
+        <div class="sidebar-label">
+            ESPACE DE TRAVAIL
+        </div>
+
+        <nav class="side-nav">
+
+            <a class="side-link active"
+               th:href="@{/}"
+               aria-current="page">
+
+                <span class="side-icon">⌂</span>
+                <span>Vue générale</span>
+                <span class="active-dot"></span>
+
+            </a>
+
+            <a class="side-link" href="#station">
+                <span class="side-icon">⌖</span>
+                <span>La station</span>
+            </a>
+
+            <a class="side-link" href="#objectifs">
+                <span class="side-icon">▦</span>
+                <span>Modules du projet</span>
+            </a>
+
+            <a class="side-link" href="#presentation">
+                <span class="side-icon">ⓘ</span>
+                <span>À propos</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>Application démarrée</span>
+            </div>
+
+            <div class="sidebar-version">
+                PLATEFORME
+                <span th:text="${version}">1.0.0</span>
+            </div>
+
+            <div class="sidebar-credit">
+                Projet Fil Rouge · IoT
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <div class="main-column">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb-line">
+                <span>Workspace</span>
+                <span class="crumb-separator">/</span>
+                <strong>Vue générale</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="environment-label">
+                    ENVIRONNEMENT DE DÉVELOPPEMENT
+                </span>
+
+                <span class="topbar-indicator"
+                      aria-label="Application en ligne">
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <main id="main-content" class="content-area">
+
+            <!-- ================= HERO ================= -->
+
+            <section class="hero-panel"
+                     aria-labelledby="page-title">
+
+                <div class="hero-pattern" aria-hidden="true"></div>
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        PLATEFORME DE SUPERVISION · IoT
+                    </div>
+
+                    <h1 id="page-title">
+                        Weather<br>
+                        <span>Intelligence.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Observer l'environnement, centraliser les
+                        télémesures et structurer les données
+                        météorologiques au sein d'une plateforme connectée.
+                    </p>
+
+                    <a class="hero-link" href="#station">
+                        Explorer la station
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+
+                <!-- Illustration météorologique -->
+
+                <div class="hero-art" aria-hidden="true">
+
+                    <div class="weather-ring ring-outer"></div>
+                    <div class="weather-ring ring-inner"></div>
+
+                    <div class="weather-sun"></div>
+
+                    <svg class="weather-cloud" viewBox="0 0 240 160">
+
+                        <defs>
+                            <linearGradient id="cloudFill"
+                                            x1="0"
+                                            y1="0"
+                                            x2="1"
+                                            y2="1">
+
+                                <stop offset="0" stop-color="#ffffff"/>
+                                <stop offset="1" stop-color="#b9d8e8"/>
+
+                            </linearGradient>
+                        </defs>
+
+                        <path d="M53 119h130c25 0 42-17 42-39
+                                 0-21-16-38-38-39
+                                 C179 17 154 2 127 2
+                                 98 2 74 22 66 49
+                                 39 46 17 64 17 88
+                                 c0 18 14 31 36 31Z"
+                              fill="url(#cloudFill)"/>
+
+                        <path d="M76 137h83M96 150h43"
+                              stroke="#8bb8ce"
+                              stroke-width="5"
+                              stroke-linecap="round"
+                              opacity=".8"/>
+
+                    </svg>
+
+                    <span class="art-coordinate coordinate-a">
+                        36°48'N
+                    </span>
+
+                    <span class="art-coordinate coordinate-b">
+                        10°10'E
+                    </span>
+
+                    <span class="art-caption">
+                        ATMOSPHERIC<br>
+                        MONITORING
+                    </span>
+
+                </div>
+
+                <div class="hero-index">
+                    <span>01</span>
+                    <i></i>
+                    <span>OVERVIEW</span>
+                </div>
+
+            </section>
+
+
+            <!-- ================= STATION ================= -->
+
+            <section class="station-section"
+                     id="station"
+                     aria-labelledby="station-title">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <div class="section-kicker">
+                            IDENTITÉ &amp; CONFIGURATION
+                        </div>
+
+                        <h2 id="station-title">
+                            Station overview
+                        </h2>
+
+                        <p>
+                            Informations fournies par les composants
+                            Spring de l'application.
+                        </p>
+
+                    </div>
+
+                    <span class="section-count">
+                        01 — 03
+                    </span>
+
+                </div>
+
+
+                <div class="row g-3 station-grid">
+
+                    <!-- Station -->
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <article class="metric-card h-100">
+
+                            <div class="metric-top">
+
+                                <span class="metric-icon icon-location">
+                                    ⌖
+                                </span>
+
+                                <span class="metric-code">
+                                    STATION / 01
+                                </span>
+
+                            </div>
+
+                            <div class="metric-label">
+                                IDENTIFICATION
+                            </div>
+
+                            <h3>
+                                Nom de la station
+                            </h3>
+
+                            <p class="metric-value"
+                               th:text="${stationName}">
+                                Station Météo Centrale
+                            </p>
+
+                            <div class="metric-footer">
+                                <span class="tiny-dot"></span>
+                                Identité de la plateforme
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- Version -->
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <article class="metric-card h-100">
+
+                            <div class="metric-top">
+
+                                <span class="metric-icon icon-version">
+                                    ⌘
+                                </span>
+
+                                <span class="metric-code">
+                                    SYSTEM / 02
+                                </span>
+
+                            </div>
+
+                            <div class="metric-label">
+                                APPLICATION
+                            </div>
+
+                            <h3>
+                                Version actuelle
+                            </h3>
+
+                            <p class="metric-value version-value"
+                               th:text="${version}">
+                                1.0.0
+                            </p>
+
+                            <div class="metric-footer">
+                                <span class="tiny-dot"></span>
+                                Version déclarée dans StationInfo
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- Date et heure -->
+
+                    <div class="col-lg-4 col-md-12">
+
+                        <article class="metric-card time-card h-100">
+
+                            <div class="metric-top">
+
+                                <span class="metric-icon icon-time">
+                                    ◷
+                                </span>
+
+                                <span class="metric-code">
+                                    LOCAL TIME / 03
+                                </span>
+
+                            </div>
+
+                            <div class="metric-label">
+                                HORLOGE LOCALE
+                            </div>
+
+                            <h3>
+                                Date et heure
+                            </h3>
+
+                            <p class="metric-value date-value"
+                               id="currentDateTime"
+                               aria-live="off">
+                                Chargement de la date...
+                            </p>
+
+                            <div class="metric-footer">
+                                <span class="tiny-dot"></span>
+                                Actualisation automatique dans le navigateur
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= MODULES ================= -->
+
+            <section class="modules-section"
+                     id="objectifs"
+                     aria-labelledby="modules-title">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <div class="section-kicker">
+                            ARCHITECTURE FONCTIONNELLE
+                        </div>
+
+                        <h2 id="modules-title">
+                            Platform modules
+                        </h2>
+
+                        <p>
+                            Les axes fonctionnels prévus dans les
+                            différentes étapes du projet.
+                        </p>
+
+                    </div>
+
+                    <span class="section-count">
+                        ROADMAP / 03
+                    </span>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <!-- Module 1 -->
+
+                    <div class="col-lg-4">
+
+                        <article class="module-card h-100">
+
+                            <div class="module-top">
+
+                                <span class="module-icon">▤</span>
+
+                                <span class="module-number">01</span>
+
+                            </div>
+
+                            <div class="module-status">
+                                GESTION &amp; ADMINISTRATION
+                            </div>
+
+                            <h3>
+                                Gestion des capteurs
+                            </h3>
+
+                            <p>
+                                Administrer le parc de capteurs,
+                                leurs caractéristiques et les
+                                emplacements auxquels ils sont rattachés.
+                            </p>
+
+                            <div class="module-bottom">
+                                <span>Administration du parc</span>
+                                <span aria-hidden="true">↗</span>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- Module 2 -->
+
+                    <div class="col-lg-4">
+
+                        <article class="module-card h-100">
+
+                            <div class="module-top">
+
+                                <span class="module-icon">⌁</span>
+
+                                <span class="module-number">02</span>
+
+                            </div>
+
+                            <div class="module-status">
+                                COMMUNICATION &amp; TRANSPORT
+                            </div>
+
+                            <h3>
+                                Communication MQTT
+                            </h3>
+
+                            <p>
+                                Recevoir de manière asynchrone
+                                les télémesures transmises par les
+                                capteurs via un broker MQTT.
+                            </p>
+
+                            <div class="module-bottom">
+                                <span>Ingestion des données</span>
+                                <span aria-hidden="true">↗</span>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- Module 3 -->
+
+                    <div class="col-lg-4">
+
+                        <article class="module-card h-100">
+
+                            <div class="module-top">
+
+                                <span class="module-icon">▥</span>
+
+                                <span class="module-number">03</span>
+
+                            </div>
+
+                            <div class="module-status">
+                                STOCKAGE &amp; CONSULTATION
+                            </div>
+
+                            <h3>
+                                Persistance des données
+                            </h3>
+
+                            <p>
+                                Enregistrer l'historique des mesures
+                                dans une base relationnelle et
+                                faciliter leur consultation.
+                            </p>
+
+                            <div class="module-bottom">
+                                <span>Historique environnemental</span>
+                                <span aria-hidden="true">↗</span>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+
+                <div class="roadmap-note">
+
+                    <span class="note-symbol">i</span>
+
+                    <p>
+                        La visualisation graphique des mesures en
+                        temps réel constitue une étape facultative
+                        du cahier des charges.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= MESSAGE ================= -->
+
+            <section class="message-panel"
+                     id="presentation"
+                     aria-labelledby="message-title">
+
+                <div class="message-decoration" aria-hidden="true">
+                    M
+                </div>
+
+                <div class="message-content">
+
+                    <div class="section-kicker light-kicker">
+                        MESSAGE DU SYSTÈME
+                    </div>
+
+                    <h2 id="message-title">
+                        Une plateforme.<br>
+                        Une vision centralisée.
+                    </h2>
+
+                    <p th:text="${welcomeMessage}">
+                        Bienvenue sur Station Météo Centrale.
+                    </p>
+
+                </div>
+
+
+                <div class="message-aside">
+
+                    <span class="message-aside-icon">✳</span>
+
+                    <span>BUILT WITH</span>
+
+                    <strong>Spring Boot</strong>
+
+                    <small>
+                        JAVA · THYMELEAF · BOOTSTRAP
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="page-footer">
+
+                <div>
+
+                    <a class="footer-brand" th:href="@{/}">
+                        METEO / LAB
+                    </a>
+
+                    <span>
+                        Plateforme de supervision environnementale connectée.
+                    </span>
+
+                </div>
+
+
+                <div class="footer-right">
+
+                    <span>
+                        PROJET FIL ROUGE · INGÉNIERIE IoT
+                    </span>
+
+                    <span>
+                        Spring Boot 3.5.16 · Java 17 · Thymeleaf · Bootstrap 5
+                    </span>
+
+                </div>
+
+
+                <div class="footer-copy">
+
+                    © <span id="currentYear"></span>
+
+                    <span th:text="${stationName}">
+                        Station Météo Centrale
+                    </span>.
+
+                    Projet pédagogique.
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- JavaScript existant -->
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>
