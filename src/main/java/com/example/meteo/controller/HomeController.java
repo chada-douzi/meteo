@@ -1,4 +1,8 @@
+
 package com.example.meteo.controller;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -32,6 +36,12 @@ public class HomeController {
 
         model.addAttribute("welcomeMessage",
                 dashboardService.displayStatus());
+
+        model.addAttribute("currentDate",
+                LocalDateTime.now().format(
+                        DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")
+                )
+        );
 
         return "index";
     }

@@ -355,7 +355,7 @@
                     </div>
 
 
-                    <!-- Date et heure -->
+                    <!-- Date et heure fournies par le backend -->
 
                     <div class="col-lg-4 col-md-12">
 
@@ -382,14 +382,13 @@
                             </h3>
 
                             <p class="metric-value date-value"
-                               id="currentDateTime"
-                               aria-live="off">
-                                Chargement de la date...
+                               th:text="${currentDate}">
+                                09/12/2026 17:30:00
                             </p>
 
                             <div class="metric-footer">
                                 <span class="tiny-dot"></span>
-                                Actualisation automatique dans le navigateur
+                                Date et heure fournies par le backend Spring
                             </div>
 
                         </article>
