@@ -87,6 +87,15 @@
                 <span class="side-icon">ⓘ</span>
                 <span>À propos</span>
             </a>
+           <a class="side-link" th:href="@{/capteurs}">
+                <span class="side-icon">▤</span>
+                <span>Gestion des capteurs</span>
+           </a>
+
+           <a class="side-link" th:href="@{/emplacements}">
+                <span class="side-icon">⌖</span>
+                <span>Gestion des emplacements</span>
+           </a>
 
         </nav>
 
@@ -462,11 +471,11 @@
                                 emplacements auxquels ils sont rattachés.
                             </p>
 
-                            <div class="module-bottom">
-                                <span>Administration du parc</span>
-                                <span aria-hidden="true">↗</span>
-                            </div>
-
+                            <a class="module-bottom text-decoration-none"
+                              th:href="@{/capteurs}">
+                              <span>Accéder à la gestion</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
                         </article>
 
                     </div>

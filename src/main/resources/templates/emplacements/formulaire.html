@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formulaire emplacement - METEO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-light">
+
+<div class="container py-5" style="max-width: 650px;">
+
+    <div class="mb-4">
+        <h1 th:text="${mode == 'ajout'} ? 'Ajouter un emplacement' : 'Modifier un emplacement'">
+            Emplacement
+        </h1>
+        <p class="text-muted">Définir un lieu d'installation des capteurs.</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <form th:object="${emplacement}"
+                  th:action="${mode == 'ajout'} ?
+                    @{/emplacements/nouveau} :
+                    @{/emplacements/modifier/{id}(id=${emplacement.id})}"
+                  method="post">
+
+                <div th:if="${#fields.hasGlobalErrors()}"
+                     class="alert alert-danger">
+                    <p th:each="err : ${#fields.globalErrors()}"
+                       th:text="${err}"></p>
+                </div>
+
+                <div class="mb-3">
+                    <label for="nom" class="form-label">Nom</label>
+                    <input id="nom" type="text" th:field="*{nom}"
+                           class="form-control"
+                           placeholder="Exemple : Laboratoire">
+                    <div class="text-danger small" th:errors="*{nom}"></div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="description" class="form-label">
+                        Description
+                    </label>
+                    <textarea id="description" th:field="*{description}"
+                              class="form-control" rows="3"
+                              placeholder="Description de l'emplacement"></textarea>
+                    <div class="text-danger small"
+                         th:errors="*{description}"></div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"
+                            th:text="${mode == 'ajout'} ? 'Ajouter' : 'Enregistrer'">
+                        Enregistrer
+                    </button>
+
+                    <a th:href="@{/emplacements}"
+                       class="btn btn-outline-secondary">
+                        Annuler
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
