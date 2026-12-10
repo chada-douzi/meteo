@@ -1,4 +1,3 @@
-
 package com.example.meteo.service;
 
 import java.time.LocalDateTime;
@@ -7,7 +6,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.meteo.model.Capteur;
 import com.example.meteo.model.Mesure;
+import com.example.meteo.repository.CapteurRepository;
 import com.example.meteo.repository.MesureRepository;
 
 @Service
@@ -15,44 +16,56 @@ import com.example.meteo.repository.MesureRepository;
 public class MesureService {
 
     private final MesureRepository mesureRepository;
+    private final CapteurRepository capteurRepository;
 
-    // Injection par constructeur
-    public MesureService(MesureRepository mesureRepository) {
+    public MesureService(
+            MesureRepository mesureRepository,
+            CapteurRepository capteurRepository) {
+
         this.mesureRepository = mesureRepository;
+        this.capteurRepository = capteurRepository;
     }
 
-    // Enregistrer une mesure
-    public Mesure enregistrerMesure(Mesure mesure) {
+    public Mesure enregistrerMesure(
+            String capteurId,
+            Double temperature,
+            Double humidite,
+            LocalDateTime dateMesure) {
+
+        Capteur capteur = capteurRepository.findById(capteurId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Capteur introuvable : " + capteurId));
+
+        Mesure mesure = new Mesure(
+                capteur, temperature, humidite, dateMesure);
+
         return mesureRepository.save(mesure);
     }
 
-    // Récupérer toutes les mesures
     @Transactional(readOnly = true)
     public List<Mesure> obtenirToutesLesMesures() {
         return mesureRepository.findAll();
     }
 
-    // Rechercher les mesures d'un capteur
     @Transactional(readOnly = true)
     public List<Mesure> rechercherParCapteur(String capteurId) {
-        return mesureRepository.findByCapteurId(capteurId);
+        return mesureRepository.findByCapteur_Id(capteurId);
     }
 
-    // Rechercher les mesures sur une période
     @Transactional(readOnly = true)
     public List<Mesure> rechercherParPeriode(
             LocalDateTime debut, LocalDateTime fin) {
+
         return mesureRepository.findByDateMesureBetween(debut, fin);
     }
 
-    // Rechercher les mesures d'un capteur sur une période
     @Transactional(readOnly = true)
     public List<Mesure> rechercherParCapteurEtPeriode(
             String capteurId,
             LocalDateTime debut,
             LocalDateTime fin) {
 
-        return mesureRepository.findByCapteurIdAndDateMesureBetween(
+        return mesureRepository.findByCapteur_IdAndDateMesureBetween(
                 capteurId, debut, fin);
     }
 }

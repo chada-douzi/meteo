@@ -24,7 +24,6 @@ public class MqttMessageReceiver {
     private final MesureService mesureService;
     private final ObjectMapper objectMapper;
 
-    // Injection par constructeur
     public MqttMessageReceiver(
             MesureService mesureService,
             ObjectMapper objectMapper) {
@@ -34,53 +33,60 @@ public class MqttMessageReceiver {
     }
 
     @ServiceActivator(inputChannel = "mqttInputChannel")
-    public void receiveMessage(
+    public void recevoirMessage(
             String payload,
             @Header(MqttHeaders.RECEIVED_TOPIC) String topic) {
 
-        logger.info("========== MESSAGE MQTT RECU ==========");
+        logger.info("Message MQTT recu !");
         logger.info("Topic : {}", topic);
-        logger.info("Donnees : {}", payload);
+        logger.info("Payload : {}", payload);
 
         try {
-            // Extraire l'identifiant du capteur depuis le topic
-            String capteurId = topic.substring(topic.lastIndexOf('/') + 1);
 
+            // Extraire l'identifiant du capteur depuis le topic MQTT
+            String capteurId = topic.substring(
+                    topic.lastIndexOf('/') + 1
+            );
+
+            // Vérifier le format de l'identifiant du capteur
             if (!capteurId.matches("C\\d{2,}")) {
-                logger.warn("Identifiant de capteur invalide : {}", capteurId);
+                logger.warn(
+                        "Identifiant de capteur invalide : {}",
+                        capteurId
+                );
                 return;
             }
 
-            // Lire le contenu JSON
+            // Convertir le JSON en objet JsonNode
             JsonNode json = objectMapper.readTree(payload);
 
+            // Récupérer les valeurs de température et d'humidité
             JsonNode temperatureNode = json.get("temperature");
-            // Accepter "humidity" (énoncé) et "humidite" (format actuel)
+         // Accepter "humidity" et "humidite"
             JsonNode humiditeNode = json.has("humidity")
                     ? json.get("humidity")
                     : json.get("humidite");
-            // Vérifier les données reçues
+
+            // Vérifier la présence et le type numérique des données
             if (temperatureNode == null || !temperatureNode.isNumber()
                     || humiditeNode == null || !humiditeNode.isNumber()) {
 
-                logger.warn("Message MQTT invalide : temperature ou humidite absente/invalide.");
+                logger.warn(
+                        "Donnees invalides : temperature ou humidite manquante ou non numerique."
+                );
                 return;
             }
 
-            Double temperature = temperatureNode.asDouble();
-            Double humidite = humiditeNode.asDouble();
+            double temperature = temperatureNode.asDouble();
+            double humidite = humiditeNode.asDouble();
 
-            // Créer la mesure
-            Mesure mesure = new Mesure(
+            // Enregistrer la mesure avec son véritable objet Capteur
+            Mesure mesureEnregistree = mesureService.enregistrerMesure(
                     capteurId,
                     temperature,
                     humidite,
                     LocalDateTime.now()
             );
-
-            // Enregistrer dans MySQL
-            Mesure mesureEnregistree =
-                    mesureService.enregistrerMesure(mesure);
 
             logger.info("Mesure enregistree avec succes !");
             logger.info("ID mesure : {}", mesureEnregistree.getId());
@@ -89,9 +95,11 @@ public class MqttMessageReceiver {
             logger.info("Humidite : {}", mesureEnregistree.getHumidite());
 
         } catch (JsonProcessingException e) {
-            logger.error("Erreur : le message MQTT ne contient pas un JSON valide.", e);
-        }
 
-        logger.info("========================================");
+            logger.error(
+                    "Erreur lors de la lecture du JSON MQTT : {}",
+                    e.getMessage()
+            );
+        }
     }
 }

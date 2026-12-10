@@ -1,13 +1,15 @@
-
 package com.example.meteo.model;
 
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -18,8 +20,9 @@ public class Mesure {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 20)
-    private String capteurId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "capteur_id", nullable = false)
+    private Capteur capteur;
 
     @Column(nullable = false)
     private Double temperature;
@@ -33,9 +36,9 @@ public class Mesure {
     public Mesure() {
     }
 
-    public Mesure(String capteurId, Double temperature,
+    public Mesure(Capteur capteur, Double temperature,
                   Double humidite, LocalDateTime dateMesure) {
-        this.capteurId = capteurId;
+        this.capteur = capteur;
         this.temperature = temperature;
         this.humidite = humidite;
         this.dateMesure = dateMesure;
@@ -45,12 +48,17 @@ public class Mesure {
         return id;
     }
 
-    public String getCapteurId() {
-        return capteurId;
+    public Capteur getCapteur() {
+        return capteur;
     }
 
-    public void setCapteurId(String capteurId) {
-        this.capteurId = capteurId;
+    public void setCapteur(Capteur capteur) {
+        this.capteur = capteur;
+    }
+
+    // Conservation de l'accesseur utilisé par l'historique
+    public String getCapteurId() {
+        return capteur != null ? capteur.getId() : null;
     }
 
     public Double getTemperature() {

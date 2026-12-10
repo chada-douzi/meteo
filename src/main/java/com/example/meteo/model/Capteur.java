@@ -1,36 +1,49 @@
 package com.example.meteo.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+@Entity
+@Table(name = "capteurs")
 public class Capteur {
 
+    @Id
     @NotBlank(message = "L'identifiant du capteur est obligatoire")
-    @Pattern(regexp = "C\\d{2,}", message = "L'identifiant doit respecter le format C01, C02, etc.")
+    @Pattern(regexp = "C\\d{2,}", message = "L'identifiant doit respecter le format C01")
+    @Column(length = 20, nullable = false)
     private String id;
 
     @NotBlank(message = "Le nom du capteur est obligatoire")
-    @Size(max = 100, message = "Le nom ne doit pas dépasser 100 caractères")
+    @Size(max = 100)
+    @Column(nullable = false, length = 100)
     private String nom;
 
     @NotBlank(message = "Le type du capteur est obligatoire")
-    @Size(max = 50, message = "Le type ne doit pas dépasser 50 caractères")
+    @Size(max = 50)
+    @Column(nullable = false, length = 50)
     private String type;
 
+    @Column(nullable = false)
     private boolean actif;
 
-    @NotNull(message = "L'emplacement du capteur est obligatoire")
+    @NotNull(message = "L'emplacement est obligatoire")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "emplacement_id", nullable = false)
     private Emplacement emplacement;
 
-    // Constructeur vide
     public Capteur() {
     }
 
-    // Constructeur avec paramètres
-    public Capteur(String id, String nom, String type,
-                   boolean actif, Emplacement emplacement) {
+    public Capteur(String id, String nom, String type, boolean actif, Emplacement emplacement) {
         this.id = id;
         this.nom = nom;
         this.type = type;
@@ -38,7 +51,8 @@ public class Capteur {
         this.emplacement = emplacement;
     }
 
-    // Getters et Setters
+    // Getters et setters
+
     public String getId() {
         return id;
     }
