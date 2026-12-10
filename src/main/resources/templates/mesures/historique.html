@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Historique des mesures - METEO</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Historique des mesures</h1>
+            <p class="text-muted">
+                Consultation des données météorologiques enregistrées.
+            </p>
+        </div>
+
+        <div>
+            <a th:href="@{/}" class="btn btn-outline-secondary">Accueil</a>
+            <a th:href="@{/capteurs}" class="btn btn-outline-primary">
+                Gestion des capteurs
+            </a>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    <div th:if="${error}" class="alert alert-warning" th:text="${error}"></div>
+
+    <!-- Filtres -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">Filtrer les mesures</h5>
+
+            <form th:action="@{/mesures}" method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label for="capteurId" class="form-label">
+                            Identifiant du capteur
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="capteurId"
+                               name="capteurId"
+                               placeholder="Exemple : C01"
+                               th:value="${capteurId}">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="debut" class="form-label">
+                            Date et heure de début
+                        </label>
+                        <input type="datetime-local"
+                               class="form-control"
+                               id="debut"
+                               name="debut"
+                               step="60"
+                               th:value="${debut != null ? #temporals.format(debut, 'yyyy-MM-dd''T''HH:mm') : ''}">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="fin" class="form-label">
+                            Date et heure de fin
+                        </label>
+                        <input type="datetime-local"
+                               class="form-control"
+                               id="fin"
+                               name="fin"
+                               step="60"
+                               th:value="${fin != null ? #temporals.format(fin, 'yyyy-MM-dd''T''HH:mm') : ''}">
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        Rechercher
+                    </button>
+
+                    <a th:href="@{/mesures}"
+                       class="btn btn-outline-secondary">
+                        Réinitialiser
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Résultats -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">Résultats</h5>
+                <span class="badge bg-primary"
+                      th:text="${nombreMesures} + ' mesure(s)'">
+                    0 mesure(s)
+                </span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(mesures)}"
+                 class="alert alert-info mb-0">
+                Aucune mesure ne correspond aux critères de recherche.
+            </div>
+
+            <div th:unless="${#lists.isEmpty(mesures)}"
+                 class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle">
+
+                    <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Date et heure</th>
+                        <th>Capteur</th>
+                        <th>Température (°C)</th>
+                        <th>Humidité (%)</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="mesure : ${mesures}">
+                        <td th:text="${mesure.id}"></td>
+
+                        <td th:text="${#temporals.format(mesure.dateMesure, 'dd/MM/yyyy HH:mm:ss')}">
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary"
+                                  th:text="${mesure.capteurId}">
+                                C01
+                            </span>
+                        </td>
+
+                        <td th:text="${mesure.temperature}"></td>
+                        <td th:text="${mesure.humidite}"></td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

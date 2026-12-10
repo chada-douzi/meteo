@@ -55,8 +55,10 @@ public class MqttMessageReceiver {
             JsonNode json = objectMapper.readTree(payload);
 
             JsonNode temperatureNode = json.get("temperature");
-            JsonNode humiditeNode = json.get("humidite");
-
+            // Accepter "humidity" (énoncé) et "humidite" (format actuel)
+            JsonNode humiditeNode = json.has("humidity")
+                    ? json.get("humidity")
+                    : json.get("humidite");
             // Vérifier les données reçues
             if (temperatureNode == null || !temperatureNode.isNumber()
                     || humiditeNode == null || !humiditeNode.isNumber()) {
